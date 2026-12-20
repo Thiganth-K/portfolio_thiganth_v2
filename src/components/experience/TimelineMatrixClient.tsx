@@ -213,12 +213,13 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
               />
 
               {/* Full-bleed HD Company Brand Media Band */}
-              <CutoutCardMedia className="relative z-10 h-40 md:h-44 bg-[#050507] border-b border-white/10">
+              <CutoutCardMedia className="relative z-10 h-44 md:h-48 bg-[#07070b] border-b border-white/10">
                 {meta?.logoSrc && (
                   <CutoutCardImage
                     src={meta.logoSrc}
                     alt={meta.logoAlt}
                     sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain p-2"
                   />
                 )}
                 <CutoutCardOverlay className="from-[#09090b]/80 via-[#09090b]/15 to-transparent" />
