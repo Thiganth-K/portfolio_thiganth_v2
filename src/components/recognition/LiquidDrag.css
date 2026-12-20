@@ -1,0 +1,93 @@
+.liquid-drag {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.9;
+  overflow: hidden;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-drag:focus-visible {
+  outline: 2px solid #3478ed;
+  outline-offset: -3px;
+}
+
+.liquid-drag__canvas,
+.liquid-drag__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.liquid-drag__fallback {
+  background: #050507;
+}
+
+.liquid-drag__fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.liquid-drag__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.liquid-drag__arrow {
+  position: absolute;
+  bottom: 16px;
+  z-index: 20;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.liquid-drag__arrow::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.liquid-drag__arrow:enabled:hover {
+  border-color: #7c3aed;
+  color: #ffffff;
+  background: rgba(12, 10, 20, 0.88);
+}
+
+.liquid-drag__arrow:enabled:active {
+  transform: scale(0.96);
+}
+
+.liquid-drag__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.liquid-drag__prev {
+  right: 60px;
+}
+
+.liquid-drag__next {
+  right: 16px;
+}

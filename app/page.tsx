@@ -2,7 +2,7 @@ import { portfolioData } from "@/data/portfolio";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { AwardsSection } from "@/components/sections/AwardsSection";
+import { RecognitionSection } from "@/components/sections/RecognitionSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { EducationCertsSection } from "@/components/sections/EducationCertsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -21,11 +21,7 @@ export default function HomePage() {
 
       <ExperienceSection items={portfolioData.experience} />
 
-      <div className="relative z-[40] bg-[#000000] border-t border-white/15">
-        <div className="w-full px-6 md:px-10">
-          <AwardsSection awards={portfolioData.awards} />
-        </div>
-      </div>
+      <RecognitionSection />
 
       <div className="relative z-[50] bg-[#000000] border-t border-white/15">
         <div className="w-full px-6 md:px-10">
