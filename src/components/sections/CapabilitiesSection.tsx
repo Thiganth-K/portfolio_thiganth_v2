@@ -1,4 +1,6 @@
 import type { SkillGroup } from "@/data/portfolio";
+import TechText from "@/components/hero/TechText";
+import { NeuralCapabilitiesClient } from "@/components/capabilities/NeuralCapabilitiesClient";
 
 interface CapabilitiesSectionProps {
   skills: SkillGroup[];
@@ -8,36 +10,51 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
   return (
     <section
       id="capabilities"
-      className="border-b border-white/12 py-16 sm:py-20"
+      className="md:sticky md:top-0 relative z-[50] min-h-[100svh] bg-[#000000] text-[#f2f5ff] border-t border-white/15 overflow-x-clip"
     >
-      <div className="mb-10">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-violet-400">
-          04 / Capabilities
-        </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Technical Stack & Practices
-        </h2>
-      </div>
+      <div className="w-full px-6 md:px-10 pt-6 pb-8 md:pt-8 md:pb-10">
+        {/* Top 1px hairline rail */}
+        <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-white/60 pb-3 border-b border-white/15">
+          <span>04 / CAPABILITIES</span>
+          <span>TECH STACK &amp; PRACTICES · 2026</span>
+        </div>
 
-      {/* DESIGN-SLOT: Refine category layout, tag density, and subtle hover states later. */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((group) => (
-          <div key={group.category} className="border border-white/12 p-5">
-            <h3 className="mb-3 text-xs font-mono uppercase tracking-wider text-neutral-400">
-              {group.category}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="border border-white/12 px-2.5 py-1 text-xs text-neutral-200"
-                >
-                  {item}
-                </span>
-              ))}
+        {/* Heading with subtle tiny corner crosshair tick marks */}
+        <div className="mt-3">
+          <h2 className="sr-only">Technical Stack &amp; Practices</h2>
+          <div className="relative inline-block w-full max-w-[660px]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 -left-2 text-[10px] font-mono leading-none text-white/30"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1 -left-2 text-[10px] font-mono leading-none text-white/30"
+            >
+              +
+            </span>
+            <div className="relative h-[56px] sm:h-[68px] md:h-[74px] w-full">
+              <TechText
+                text="Technical Stack & Practices"
+                align="left"
+                fontWeight={600}
+                fontSize={46}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro="none"
+                introDuration={2}
+                clickKick
+                guides={false}
+              />
             </div>
           </div>
-        ))}
+        </div>
+
+        <NeuralCapabilitiesClient skills={skills} />
       </div>
     </section>
   );

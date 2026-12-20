@@ -23,11 +23,7 @@ export default function HomePage() {
 
       <RecognitionSection />
 
-      <div className="relative z-[50] bg-[#000000] border-t border-white/15">
-        <div className="w-full px-6 md:px-10">
-          <CapabilitiesSection skills={portfolioData.skills} />
-        </div>
-      </div>
+      <CapabilitiesSection skills={portfolioData.skills} />
 
       <div className="relative z-[60] bg-[#000000] border-t border-white/15">
         <div className="w-full px-6 md:px-10">

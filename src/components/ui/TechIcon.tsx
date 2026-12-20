@@ -1,15 +1,48 @@
 interface TechIconProps {
   name: string;
   className?: string;
+  colored?: boolean;
+  size?: number;
 }
 
-export function TechIcon({ name, className = "" }: TechIconProps) {
+const BRAND_COLORS: Record<string, string> = {
+  "Next.js": "#f2f5ff",
+  React: "#61dafb",
+  TypeScript: "#3178c6",
+  "Node.js": "#5fa04e",
+  "Express.js": "#e4e4e7",
+  MongoDB: "#10b981",
+  MySQL: "#38bdf8",
+  Python: "#fbbf24",
+  Java: "#f97316",
+  "REST APIs": "#38bdf8",
+  "AI/Data Analysis": "#a78bfa",
+  Render: "#46e3b7",
+  "Full Stack": "#a78bfa",
+  Git: "#f05032",
+  GitHub: "#f2f5ff",
+  "VS Code": "#3b82f6",
+  SDLC: "#a78bfa",
+  "Testing & Debugging": "#fb7185",
+  "Technical Documentation": "#60a5fa",
+};
+
+export function TechIcon({
+  name,
+  className = "",
+  colored = false,
+  size = 13,
+}: TechIconProps) {
+  const brandColor = colored ? BRAND_COLORS[name] : undefined;
   const shared = {
-    width: 13,
-    height: 13,
+    width: size,
+    height: size,
     viewBox: "0 0 24 24",
     "aria-hidden": true as const,
-    className: `shrink-0 text-white/70 transition-colors group-hover/chip:text-[#f2f5ff] ${className}`,
+    style: brandColor ? { color: brandColor } : undefined,
+    className: `shrink-0 transition-colors ${
+      brandColor ? "" : "text-white/70 group-hover/chip:text-[#f2f5ff]"
+    } ${className}`,
   };
 
   switch (name) {
@@ -134,6 +167,55 @@ export function TechIcon({ name, className = "" }: TechIconProps) {
           <path d="M12 3L3.5 7.5 12 12l8.5-4.5L12 3Z" />
           <path d="M3.5 12L12 16.5 20.5 12" />
           <path d="M3.5 16.5L12 21l8.5-4.5" />
+        </svg>
+      );
+
+    case "Git":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="6.5" cy="6" r="2" />
+          <circle cx="6.5" cy="18" r="2" />
+          <circle cx="17.5" cy="9" r="2" />
+          <path d="M6.5 8v8M8.5 6.5l7 2" />
+        </svg>
+      );
+
+    case "GitHub":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+        </svg>
+      );
+
+    case "VS Code":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M17 3l4 2v14l-4 2-9-8.5L4.5 15 3 13.8V10.2L4.5 9 8 11.5 17 3Z" />
+          <path d="M17 3v18" />
+        </svg>
+      );
+
+    case "SDLC":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M21 12a9 9 0 0 1-15.5 6.3M3 12A9 9 0 0 1 18.5 5.7" />
+          <path d="M17 2.5l2 3.5-3.8.8M7 21.5l-2-3.5 3.8-.8" />
+        </svg>
+      );
+
+    case "Testing & Debugging":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <rect x="8" y="7" width="8" height="11" rx="4" />
+          <path d="M9.5 7V5.5a2.5 2.5 0 0 1 5 0V7M4 11h4M16 11h4M4.5 15.5l3.5-1M19.5 15.5l-3.5-1" />
+        </svg>
+      );
+
+    case "Technical Documentation":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" />
+          <path d="M14 3v6h6M8 13h8M8 17h5" />
         </svg>
       );
 
