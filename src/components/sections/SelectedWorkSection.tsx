@@ -8,7 +8,7 @@ interface SelectedWorkSectionProps {
 export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
   return (
     <section
-      id="work"
+      id="selected-work"
       className="border-b border-white/12 py-16 sm:py-20"
     >
       <div className="mb-10 flex items-baseline justify-between gap-4">

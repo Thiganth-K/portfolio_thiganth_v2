@@ -10,17 +10,19 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function HomePage() {
   return (
     // DESIGN-SLOT: Add sticky minimal topbar, section rail, or max-width token adjustments later.
-    <main className="mx-auto max-w-5xl px-6 sm:px-10">
+    <main id="top">
       <HeroSection data={portfolioData.hero} />
-      <SelectedWorkSection projects={portfolioData.flagships} />
-      <ExperienceSection items={portfolioData.experience} />
-      <AwardsSection awards={portfolioData.awards} />
-      <CapabilitiesSection skills={portfolioData.skills} />
-      <EducationCertsSection
-        education={portfolioData.education}
-        certifications={portfolioData.certifications}
-      />
-      <ContactSection contact={portfolioData.contact} />
+      <div className="mx-auto max-w-6xl px-6 md:px-12">
+        <SelectedWorkSection projects={portfolioData.flagships} />
+        <ExperienceSection items={portfolioData.experience} />
+        <AwardsSection awards={portfolioData.awards} />
+        <CapabilitiesSection skills={portfolioData.skills} />
+        <EducationCertsSection
+          education={portfolioData.education}
+          certifications={portfolioData.certifications}
+        />
+        <ContactSection contact={portfolioData.contact} />
+      </div>
     </main>
   );
 }

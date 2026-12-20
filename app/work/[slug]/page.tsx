@@ -25,7 +25,7 @@ export default async function WorkCaseStudyPage({
   return (
     <main className="mx-auto max-w-4xl px-6 py-16 sm:px-10 sm:py-24">
       <Link
-        href="/#work"
+        href="/#selected-work"
         className="inline-block text-xs font-mono text-neutral-400 underline-offset-4 hover:text-violet-300 hover:underline"
       >
         ← Back to Selected Work
