@@ -10,7 +10,7 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
   return (
     <section
       id="capabilities"
-      className="md:sticky md:top-0 relative z-[50] min-h-[100svh] bg-[#000000] text-[#f2f5ff] border-t border-white/15 overflow-x-clip"
+      className="md:sticky md:top-0 relative z-[50] min-h-[100svh] bg-[var(--bg-primary)] text-[var(--text-primary)] border-t border-[var(--border-color)] transition-colors duration-500 overflow-x-clip"
     >
       <div className="w-full px-6 md:px-10 pt-6 pb-8 md:pt-8 md:pb-10 flex flex-col justify-between min-h-[100svh]">
         <div>

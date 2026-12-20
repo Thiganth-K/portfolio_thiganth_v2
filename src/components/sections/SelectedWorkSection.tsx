@@ -12,7 +12,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
   return (
     <section
       id="selected-work"
-      className="bg-[#000000] text-[#f2f5ff] pt-6 pb-10 md:pt-8 md:pb-12"
+      className="bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500 pt-6 pb-10 md:pt-8 md:pb-12"
     >
       <div className="w-full px-6 md:px-10">
         {/* Header rail */}

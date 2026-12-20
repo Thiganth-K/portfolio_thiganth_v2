@@ -10,7 +10,7 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
-      className="md:sticky md:top-0 relative z-[30] min-h-[100svh] bg-[#000000] text-[#f2f5ff] border-t border-white/15"
+      className="md:sticky md:top-0 relative z-[30] min-h-[100svh] bg-[var(--bg-primary)] text-[var(--text-primary)] border-t border-[var(--border-color)] transition-colors duration-500"
     >
       <div className="w-full px-6 md:px-10 pt-6 pb-10 md:pt-8 md:pb-12">
         {/* Top hairline rail */}

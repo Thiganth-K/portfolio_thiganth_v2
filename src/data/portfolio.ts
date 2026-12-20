@@ -307,7 +307,7 @@ export const portfolioData: PortfolioData = {
       degree: "B.Tech AI & Data Science",
       institution: "Sona College of Technology, Salem",
       period: "2023 – 2027",
-      score: "CGPA 8.6/10 (up to 5th sem)",
+      score: "CGPA 8.6/10 (up to 7th sem)",
     },
     {
       id: "ehkn",

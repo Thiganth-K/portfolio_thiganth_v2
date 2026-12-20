@@ -1,4 +1,6 @@
 import type { ContactData } from "@/data/portfolio";
+import TechText from "@/components/hero/TechText";
+import { ContactSectionClient } from "@/components/contact/ContactSectionClient";
 
 interface ContactSectionProps {
   contact: ContactData;
@@ -6,65 +8,55 @@ interface ContactSectionProps {
 
 export function ContactSection({ contact }: ContactSectionProps) {
   return (
-    <section id="contact" className="py-16 sm:py-20">
-      <div className="mb-8">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-violet-400">
-          06 / Contact
-        </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Get in Touch
-        </h2>
-      </div>
-
-      {/* DESIGN-SLOT: Add copy-to-clipboard micro-interaction or footer colophon later. */}
-      <div className="grid gap-4 border border-white/12 p-6 sm:grid-cols-2">
-        <div className="space-y-3">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-neutral-500">
-              Email
-            </p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="mt-1 inline-block text-sm text-neutral-100 underline-offset-4 hover:text-violet-300 hover:underline"
-            >
-              {contact.email}
-            </a>
+    <section
+      id="contact"
+      className="relative z-[70] min-h-[100svh] bg-[var(--bg-primary)] text-[var(--text-primary)] border-t border-[var(--border-color)] transition-colors duration-500 overflow-x-clip"
+    >
+      <div className="w-full px-6 md:px-10 pt-5 pb-4 md:pt-6 md:pb-5 flex flex-col justify-between min-h-[100svh]">
+        <div>
+          {/* Top 1px hairline rail */}
+          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-white/60 pb-3 border-b border-white/15">
+            <span>06 / CONTACT</span>
+            <span>OPEN TO FULL STACK &amp; AI ROLES · 2026</span>
           </div>
-          <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-neutral-500">
-              Phone
-            </p>
-            <a
-              href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-              className="mt-1 inline-block text-sm text-neutral-100 underline-offset-4 hover:text-violet-300 hover:underline"
-            >
-              {contact.phone}
-            </a>
+
+          {/* Heading with subtle corner ticks */}
+          <div className="mt-4">
+            <h2 className="sr-only">Get in Touch</h2>
+            <div className="relative inline-block w-full max-w-[460px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-1 -left-2 text-[10px] font-mono leading-none text-white/30"
+              >
+                +
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 -left-2 text-[10px] font-mono leading-none text-white/30"
+              >
+                +
+              </span>
+              <div className="relative h-[56px] sm:h-[68px] md:h-[74px] w-full">
+                <TechText
+                  text="Get in Touch"
+                  align="left"
+                  fontWeight={600}
+                  fontSize={46}
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={15}
+                  intro="none"
+                  introDuration={2}
+                  clickKick
+                  guides={false}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="space-y-2">
-          <p className="text-xs font-mono uppercase tracking-wider text-neutral-500">
-            Profiles
-          </p>
-          <ul className="space-y-2">
-            {contact.links.map((link) => (
-              <li key={link.label} className="flex items-baseline gap-3 text-sm">
-                <span className="w-20 font-mono text-xs text-neutral-500">
-                  {link.label}
-                </span>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-neutral-200 underline-offset-4 hover:text-violet-300 hover:underline"
-                >
-                  {link.value}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ContactSectionClient contact={contact} />
       </div>
     </section>
   );

@@ -10,12 +10,12 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function HomePage() {
   return (
     // DESIGN-SLOT: Tune sticky card-stack breakpoints (md:sticky) and z-index layers later.
-    <main id="top" className="overflow-x-clip bg-[#000000]">
-      <div className="sticky top-0 z-[10] min-h-[100svh] bg-[#000000]">
+    <main id="top" className="overflow-x-clip bg-[var(--bg-primary)] transition-colors duration-500">
+      <div className="sticky top-0 z-[10] min-h-[100svh] bg-[var(--bg-primary)] transition-colors duration-500">
         <HeroSection data={portfolioData.hero} />
       </div>
 
-      <div className="md:sticky md:top-0 relative z-[20] min-h-[100svh] bg-[#000000] border-t border-white/15">
+      <div className="md:sticky md:top-0 relative z-[20] min-h-[100svh] bg-[var(--bg-primary)] border-t border-[var(--border-color)] transition-colors duration-500">
         <SelectedWorkSection projects={portfolioData.flagships} />
       </div>
 
@@ -25,20 +25,12 @@ export default function HomePage() {
 
       <CapabilitiesSection skills={portfolioData.skills} />
 
-      <div className="relative z-[60] bg-[#000000] border-t border-white/15">
-        <div className="w-full px-6 md:px-10">
-          <EducationCertsSection
-            education={portfolioData.education}
-            certifications={portfolioData.certifications}
-          />
-        </div>
-      </div>
+      <EducationCertsSection
+        education={portfolioData.education}
+        certifications={portfolioData.certifications}
+      />
 
-      <div className="relative z-[70] min-h-[100svh] bg-[#000000] border-t border-white/15">
-        <div className="w-full px-6 md:px-10">
-          <ContactSection contact={portfolioData.contact} />
-        </div>
-      </div>
+      <ContactSection contact={portfolioData.contact} />
     </main>
   );
 }

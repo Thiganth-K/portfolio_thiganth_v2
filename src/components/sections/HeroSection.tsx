@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { siGithub, siLeetcode } from "simple-icons";
 import type { HeroData } from "@/data/portfolio";
 import { LocalClock } from "@/components/hero/LocalClock";
 import LineSpiral from "@/components/hero/LineSpiral";
@@ -14,38 +15,45 @@ interface HeroSectionProps {
 
 const BUBBLE_MENU_ITEMS: BubbleMenuItem[] = [
   {
-    label: "home",
-    href: "#top",
-    ariaLabel: "Home",
-    rotation: -8,
-    hoverStyles: { bgColor: "#3135c7", textColor: "#ffffff" },
-  },
-  {
     label: "work",
     href: "#selected-work",
     ariaLabel: "Selected Work",
-    rotation: 8,
-    hoverStyles: { bgColor: "#1800ff", textColor: "#ffffff" },
+    rotation: -8,
+    hoverStyles: { bgColor: "#3135c7", textColor: "#ffffff" },
   },
   {
     label: "experience",
     href: "#experience",
     ariaLabel: "Experience",
+    rotation: 8,
+    hoverStyles: { bgColor: "#1800ff", textColor: "#ffffff" },
+  },
+  {
+    label: "recognition",
+    href: "#recognition",
+    ariaLabel: "Recognition",
     rotation: -6,
     hoverStyles: { bgColor: "#10b981", textColor: "#ffffff" },
   },
   {
-    label: "awards",
-    href: "#awards",
-    ariaLabel: "Awards",
+    label: "capabilities",
+    href: "#capabilities",
+    ariaLabel: "Capabilities",
     rotation: 8,
     hoverStyles: { bgColor: "#8b5cf6", textColor: "#ffffff" },
+  },
+  {
+    label: "credentials",
+    href: "#education",
+    ariaLabel: "Credentials",
+    rotation: -8,
+    hoverStyles: { bgColor: "#0ea5e9", textColor: "#ffffff" },
   },
   {
     label: "contact",
     href: "#contact",
     ariaLabel: "Contact",
-    rotation: -8,
+    rotation: 6,
     hoverStyles: { bgColor: "#f2f5ff", textColor: "#000000" },
   },
 ];
@@ -70,7 +78,7 @@ export function HeroSection({ data }: HeroSectionProps) {
     // DESIGN-SLOT: Tune hairline border contrast (border-white/15) and section entrance timing here.
     <section
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-between bg-[#000000] text-[#f2f5ff] border-b border-white/15 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col justify-between bg-[var(--bg-primary)] text-[var(--text-primary)] border-b border-[var(--border-color)] transition-colors duration-500 overflow-hidden"
     >
       {/* Full-bleed WebGL2 LineSpiral background */}
       <div
@@ -151,9 +159,25 @@ export function HeroSection({ data }: HeroSectionProps) {
         >
           <a
             href="#contact"
-            className="pointer-events-auto rounded-full border border-white/40 px-4 py-1.5 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-white hover:text-black"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="group pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/[0.04] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f2f5ff] backdrop-blur-sm transition-all hover:border-white hover:bg-[#f2f5ff] hover:text-[#000000]"
           >
-            CONTACT NOW
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#10b981] transition-transform group-hover:scale-110"
+            />
+            <span>CONTACT NOW</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              &rarr;
+            </span>
           </a>
         </div>
       </header>
@@ -188,6 +212,69 @@ export function HeroSection({ data }: HeroSectionProps) {
             clickKick
             guides={false}
           />
+        </div>
+
+        {/* Social media icon links under name */}
+        <div className="pointer-events-auto mt-4 flex items-center justify-center gap-3">
+          <a
+            href="https://github.com/Thiganth-K"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            title="GitHub · Thiganth-K"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/75 backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-white/10 hover:text-[#f2f5ff]"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+              <path d={siGithub.path} />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/thiganth-ka-67471319"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn · thiganth-ka-67471319"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/75 backdrop-blur-sm transition-colors hover:border-[#38bdf8]/70 hover:bg-[#38bdf8]/10 hover:text-[#38bdf8]"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://leetcode.com/u/ThiganthK"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LeetCode"
+            title="LeetCode · ThiganthK"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/75 backdrop-blur-sm transition-colors hover:border-[#fbbf24]/70 hover:bg-[#fbbf24]/10 hover:text-[#fbbf24]"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+              <path d={siLeetcode.path} />
+            </svg>
+          </a>
+
+          <a
+            href="mailto:thiganthworkspace02@gmail.com"
+            aria-label="Email"
+            title="Email · thiganthworkspace02@gmail.com"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/75 backdrop-blur-sm transition-colors hover:border-[#a78bfa]/70 hover:bg-[#a78bfa]/10 hover:text-[#a78bfa]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
         </div>
       </div>
 
