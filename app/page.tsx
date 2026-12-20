@@ -9,19 +9,47 @@ import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
-    // DESIGN-SLOT: Add sticky minimal topbar, section rail, or max-width token adjustments later.
-    <main id="top">
-      <HeroSection data={portfolioData.hero} />
-      <div className="mx-auto max-w-6xl px-6 md:px-12">
+    // DESIGN-SLOT: Tune sticky card-stack breakpoints (md:sticky) and z-index layers later.
+    <main id="top" className="overflow-x-clip bg-[#000000]">
+      <div className="sticky top-0 z-[10] min-h-[100svh] bg-[#000000]">
+        <HeroSection data={portfolioData.hero} />
+      </div>
+
+      <div className="md:sticky md:top-0 relative z-[20] min-h-[100svh] bg-[#000000] border-t border-white/15">
         <SelectedWorkSection projects={portfolioData.flagships} />
-        <ExperienceSection items={portfolioData.experience} />
-        <AwardsSection awards={portfolioData.awards} />
-        <CapabilitiesSection skills={portfolioData.skills} />
-        <EducationCertsSection
-          education={portfolioData.education}
-          certifications={portfolioData.certifications}
-        />
-        <ContactSection contact={portfolioData.contact} />
+      </div>
+
+      <div className="md:sticky md:top-0 relative z-[30] min-h-[100svh] bg-[#000000] border-t border-white/15">
+        <div className="w-full px-6 md:px-10">
+          <ExperienceSection items={portfolioData.experience} />
+        </div>
+      </div>
+
+      <div className="relative z-[40] bg-[#000000] border-t border-white/15">
+        <div className="w-full px-6 md:px-10">
+          <AwardsSection awards={portfolioData.awards} />
+        </div>
+      </div>
+
+      <div className="relative z-[50] bg-[#000000] border-t border-white/15">
+        <div className="w-full px-6 md:px-10">
+          <CapabilitiesSection skills={portfolioData.skills} />
+        </div>
+      </div>
+
+      <div className="relative z-[60] bg-[#000000] border-t border-white/15">
+        <div className="w-full px-6 md:px-10">
+          <EducationCertsSection
+            education={portfolioData.education}
+            certifications={portfolioData.certifications}
+          />
+        </div>
+      </div>
+
+      <div className="relative z-[70] min-h-[100svh] bg-[#000000] border-t border-white/15">
+        <div className="w-full px-6 md:px-10">
+          <ContactSection contact={portfolioData.contact} />
+        </div>
       </div>
     </main>
   );
