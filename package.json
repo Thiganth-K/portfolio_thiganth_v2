@@ -10,19 +10,24 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@chibi3d/runtime": "^0.5.0",
     "@radix-ui/react-use-controllable-state": "^1.3.4",
+    "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
     "motion": "^15.0.3",
     "next": "^15.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
     "postcss": "^8.5.0",
+    "simple-icons": "^16.41.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
   }
