@@ -120,6 +120,23 @@ export function TechIcon({ name, className = "" }: TechIconProps) {
         </svg>
       );
 
+    case "Render":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M6 19V6.5A2.5 2.5 0 0 1 8.5 4H14a4.5 4.5 0 0 1 0 9H6" />
+          <circle cx="15.5" cy="16.5" r="2.5" />
+        </svg>
+      );
+
+    case "Full Stack":
+      return (
+        <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M12 3L3.5 7.5 12 12l8.5-4.5L12 3Z" />
+          <path d="M3.5 12L12 16.5 20.5 12" />
+          <path d="M3.5 16.5L12 21l8.5-4.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...shared} fill="none" stroke="currentColor" strokeWidth="1.6">

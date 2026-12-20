@@ -19,11 +19,7 @@ export default function HomePage() {
         <SelectedWorkSection projects={portfolioData.flagships} />
       </div>
 
-      <div className="md:sticky md:top-0 relative z-[30] min-h-[100svh] bg-[#000000] border-t border-white/15">
-        <div className="w-full px-6 md:px-10">
-          <ExperienceSection items={portfolioData.experience} />
-        </div>
-      </div>
+      <ExperienceSection items={portfolioData.experience} />
 
       <div className="relative z-[40] bg-[#000000] border-t border-white/15">
         <div className="w-full px-6 md:px-10">
