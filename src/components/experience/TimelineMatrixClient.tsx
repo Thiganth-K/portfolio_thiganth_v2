@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import type { ExperienceItem } from "@/data/portfolio";
+import { useActiveTheme } from "@/components/theme/useActiveTheme";
 import {
   CutoutCard,
   CutoutCardAction,
@@ -105,6 +106,30 @@ function getRoleForMonth(year: number, monthIndex: number): RoleId | null {
   return null;
 }
 
+const ROLE_COLORS: Record<
+  RoleId,
+  { hex: string; lightHex: string; glow: string; hoverBorder: string }
+> = {
+  infinitica: {
+    hex: "#3b82f6",
+    lightHex: "#60a5fa",
+    glow: "rgba(59, 130, 246, 0.14)",
+    hoverBorder: "hover:border-[#3b82f6]/70 hover:text-[#93c5fd]",
+  },
+  medford: {
+    hex: "#7c3aed",
+    lightHex: "#a78bfa",
+    glow: "rgba(124, 58, 237, 0.14)",
+    hoverBorder: "hover:border-[#7c3aed]/70 hover:text-[#c4b5fd]",
+  },
+  platfware: {
+    hex: "#10b981",
+    lightHex: "#34d399",
+    glow: "rgba(16, 185, 129, 0.14)",
+    hoverBorder: "hover:border-[#10b981]/70 hover:text-[#6ee7b7]",
+  },
+};
+
 function getKeycapStyles(role: RoleId): {
   topFace: string;
   skirtFace: string;
@@ -114,22 +139,22 @@ function getKeycapStyles(role: RoleId): {
     case "infinitica":
       return {
         topFace:
-          "border-[#c4b5fd]/80 bg-[#120e24] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(124,58,237,0.35)]",
-        skirtFace: "border-[#7c3aed]/80 bg-[#2e1065]",
-        dot: "bg-[#7c3aed]",
+          "border-[#60a5fa]/80 bg-[#0b1528] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(59,130,246,0.35)]",
+        skirtFace: "border-[#2563eb]/80 bg-[#172554]",
+        dot: "bg-[#3b82f6]",
       };
     case "medford":
       return {
         topFace:
-          "border-[#a5b4fc]/80 bg-[#0e1026] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(49,53,199,0.35)]",
-        skirtFace: "border-[#4f46e5]/80 bg-[#1e1b4b]",
-        dot: "bg-[#3135c7]",
+          "border-[#c4b5fd]/80 bg-[#120e24] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(124,58,237,0.35)]",
+        skirtFace: "border-[#7c3aed]/80 bg-[#2e1065]",
+        dot: "bg-[#7c3aed]",
       };
     case "platfware":
       return {
         topFace:
-          "border-white/80 bg-[#16161b] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(0,0,0,0.85)]",
-        skirtFace: "border-white/40 bg-[#27272f]",
+          "border-[#6ee7b7]/80 bg-[#061811] text-[#f2f5ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_rgba(16,185,129,0.35)]",
+        skirtFace: "border-[#059669]/80 bg-[#064e3b]",
         dot: "bg-[#10b981]",
       };
   }
@@ -150,7 +175,11 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
   }, []);
 
   const activeItem = items.find((item) => item.id === activeId) ?? items[0];
+  const theme = useActiveTheme();
   if (!activeItem) return null;
+
+  const activeRoleColor =
+    ROLE_COLORS[activeItem.id as RoleId] ?? ROLE_COLORS.infinitica;
 
   const meta = ROLE_CARD_META[activeItem.id as RoleId];
   const isNda = Boolean(activeItem.ndaNote);
@@ -197,18 +226,18 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                   `${e.clientY - rect.top}px`
                 );
               }}
+              style={{ backgroundColor: theme.cardSurface }}
               className={cn(
                 cutoutCardSurfaceClassName,
-                "cursor-default rounded-[24px] border-white/15 bg-[#09090b] text-[#f2f5ff] hover:border-white/25"
+                "cursor-default rounded-[24px] border-white/15 text-[#f2f5ff] hover:border-white/25"
               )}
             >
-              {/* Cursor-tracking shine glare */}
+              {/* Role-colored cursor-tracking hover glow */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-[5] opacity-0 transition-opacity duration-300 group-hover/cutout:opacity-100 motion-reduce:hidden"
                 style={{
-                  background:
-                    "radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), rgba(124, 58, 237, 0.06) 35%, transparent 65%)",
+                  background: `radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${activeRoleColor.glow}, transparent 65%)`,
                 }}
               />
 
@@ -225,37 +254,42 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                 <CutoutCardOverlay className="from-[#09090b]/80 via-[#09090b]/15 to-transparent" />
 
                 {/* Top-right CutoutCardPin */}
-                <CutoutCardPin className="top-0 right-0 flex items-center gap-2 rounded-bl-[18px] bg-[#09090b] px-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#f2f5ff]">
+                <CutoutCardPin
+                  style={{ backgroundColor: theme.cardSurface }}
+                  className="top-0 right-0 flex items-center gap-2 rounded-bl-[18px] px-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#f2f5ff]"
+                >
                   <CutoutCorner
                     size={18}
-                    className="absolute top-0 -left-[18px] rotate-90 text-[#09090b]"
+                    style={{ color: theme.cardSurface }}
+                    className="absolute top-0 -left-[18px] rotate-90"
                   />
                   <CutoutCorner
                     size={18}
-                    className="absolute -bottom-[18px] right-0 rotate-90 text-[#09090b]"
+                    style={{ color: theme.cardSurface }}
+                    className="absolute -bottom-[18px] right-0 rotate-90"
                   />
                   <span
                     aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      activeItem.id === "infinitica"
-                        ? "bg-[#7c3aed]"
-                        : activeItem.id === "medford"
-                          ? "bg-[#3135c7]"
-                          : "bg-[#10b981]"
-                    }`}
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: activeRoleColor.hex }}
                   />
                   <span>{isNda ? "NDA · SUMMARY" : activeItem.period}</span>
                 </CutoutCardPin>
 
                 {/* Bottom-left CutoutCardInsetLabel */}
-                <CutoutCardInsetLabel className="bottom-0 left-0 rounded-tr-[18px] bg-[#09090b] px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-white/75">
+                <CutoutCardInsetLabel
+                  style={{ backgroundColor: theme.cardSurface }}
+                  className="bottom-0 left-0 rounded-tr-[18px] px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-white/75"
+                >
                   <CutoutCorner
                     size={18}
-                    className="absolute -top-[18px] left-0 -rotate-90 text-[#09090b]"
+                    style={{ color: theme.cardSurface }}
+                    className="absolute -top-[18px] left-0 -rotate-90"
                   />
                   <CutoutCorner
                     size={18}
-                    className="absolute bottom-0 -right-[18px] -rotate-90 text-[#09090b]"
+                    style={{ color: theme.cardSurface }}
+                    className="absolute bottom-0 -right-[18px] -rotate-90"
                   />
                   <span>{meta?.index ?? "01"} · SALEM, IN</span>
                 </CutoutCardInsetLabel>
@@ -268,7 +302,10 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                     <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f2f5ff]">
                       {activeItem.company}
                     </h3>
-                    <span className="text-xs font-mono text-[#a78bfa]">
+                    <span
+                      className="text-xs font-mono"
+                      style={{ color: activeRoleColor.lightHex }}
+                    >
                       {activeItem.period}
                     </span>
                   </div>
@@ -318,7 +355,11 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                     <CutoutCardAction revealOnHover={false} className="static">
                       <Link
                         href={meta.caseStudyHref}
-                        className="group inline-flex items-center gap-2 border border-[#7c3aed] bg-[#7c3aed]/15 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#f2f5ff] transition-colors hover:bg-[#7c3aed]/25"
+                        style={{
+                          borderColor: activeRoleColor.hex,
+                          backgroundColor: `${activeRoleColor.hex}22`,
+                        }}
+                        className="group inline-flex items-center gap-2 border px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#f2f5ff] transition-opacity hover:opacity-90"
                       >
                         <span>{meta.caseStudyLabel}</span>
                         <span
@@ -362,7 +403,10 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                       {year}
                     </span>
                     {hasActiveInYear && (
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#a78bfa]">
+                      <span
+                        className="text-[10px] font-mono uppercase tracking-[0.18em]"
+                        style={{ color: activeRoleColor.lightHex }}
+                      >
                         ACTIVE RANGE
                       </span>
                     )}
@@ -406,7 +450,7 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                             onMouseEnter={() => setActiveId(role)}
                             aria-pressed={false}
                             aria-label={`${month} ${year} — ${roleObj.company} (${roleObj.role})`}
-                            className="relative flex h-9 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-[10px] font-mono tracking-wider text-white/35 transition-all duration-300 ease-out hover:border-white/40 hover:text-white/70 motion-reduce:transition-none cursor-pointer"
+                            className={`relative flex h-9 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-[10px] font-mono tracking-wider text-white/35 transition-all duration-300 ease-out ${ROLE_COLORS[role].hoverBorder} motion-reduce:transition-none cursor-pointer`}
                           >
                             <span>{month}</span>
                           </button>
@@ -469,17 +513,20 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
 
                             {/* Top physical keycap button face */}
                             <span
+                              style={{ color: "#f2f5ff" }}
                               className={`relative z-10 flex h-full w-full items-center justify-center rounded-[5px] border text-[10px] font-mono font-medium tracking-wider ${keycap.topFace}`}
                             >
                               {isSpanStart && (
                                 <>
                                   <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute -top-1 -left-1 h-2 w-2 border-t border-l border-[#a78bfa]"
+                                    style={{ borderColor: activeRoleColor.lightHex }}
+                                    className="pointer-events-none absolute -top-1 -left-1 h-2 w-2 border-t border-l"
                                   />
                                   <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute -bottom-1 -left-1 h-2 w-2 border-b border-l border-[#a78bfa]"
+                                    style={{ borderColor: activeRoleColor.lightHex }}
+                                    className="pointer-events-none absolute -bottom-1 -left-1 h-2 w-2 border-b border-l"
                                   />
                                 </>
                               )}
@@ -487,11 +534,13 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                                 <>
                                   <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute -top-1 -right-1 h-2 w-2 border-t border-r border-[#a78bfa]"
+                                    style={{ borderColor: activeRoleColor.lightHex }}
+                                    className="pointer-events-none absolute -top-1 -right-1 h-2 w-2 border-t border-r"
                                   />
                                   <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 border-b border-r border-[#a78bfa]"
+                                    style={{ borderColor: activeRoleColor.lightHex }}
+                                    className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 border-b border-r"
                                   />
                                 </>
                               )}
@@ -518,11 +567,12 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                             className="flex flex-col items-center gap-0.5"
                           >
                             <span
-                              className={`h-1 w-px ${
+                              className="h-1 w-px"
+                              style={
                                 isActiveCell
-                                  ? "bg-[#a78bfa]/75"
-                                  : "bg-white/10"
-                              }`}
+                                  ? { backgroundColor: activeRoleColor.lightHex, opacity: 0.75 }
+                                  : { backgroundColor: "rgba(255,255,255,0.1)" }
+                              }
                             />
                             <span
                               className={`text-[8px] font-mono tabular-nums ${
@@ -562,19 +612,8 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
         <div className="flex flex-wrap items-center gap-2 pt-2">
           {items.map((item) => {
             const role = item.id as RoleId;
+            const roleColor = ROLE_COLORS[role] ?? ROLE_COLORS.infinitica;
             const isActive = item.id === activeId;
-            const dotClass =
-              role === "infinitica"
-                ? isActive
-                  ? "bg-[#a78bfa] shadow-[0_0_8px_rgba(124,58,237,0.85)]"
-                  : "bg-[#7c3aed]"
-                : role === "medford"
-                  ? isActive
-                    ? "bg-[#818cf8] shadow-[0_0_8px_rgba(49,53,199,0.85)]"
-                    : "bg-[#3135c7]"
-                  : isActive
-                    ? "bg-white shadow-[0_0_8px_rgba(255,255,255,0.65)]"
-                    : "bg-white/45";
 
             return (
               <button
@@ -583,15 +622,27 @@ export function TimelineMatrixClient({ items }: TimelineMatrixClientProps) {
                 onClick={() => setActiveId(item.id)}
                 onMouseEnter={() => setActiveId(item.id)}
                 aria-pressed={isActive}
+                style={
+                  isActive
+                    ? {
+                        borderColor: `${roleColor.hex}99`,
+                        backgroundColor: `${roleColor.hex}18`,
+                      }
+                    : undefined
+                }
                 className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-mono transition-all duration-300 ease-out motion-reduce:transition-none cursor-pointer ${
                   isActive
-                    ? "border-white/35 bg-white/[0.06] text-white opacity-100"
-                    : "border-white/15 bg-transparent text-white/60 opacity-45 hover:opacity-80"
+                    ? "text-white opacity-100"
+                    : `border-white/15 bg-transparent text-white/60 opacity-45 hover:opacity-90 ${roleColor.hoverBorder}`
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full transition-shadow duration-300 ${dotClass}`}
+                  className="h-1.5 w-1.5 rounded-full transition-shadow duration-300"
+                  style={{
+                    backgroundColor: isActive ? roleColor.lightHex : roleColor.hex,
+                    boxShadow: isActive ? `0 0 8px ${roleColor.hex}` : undefined,
+                  }}
                 />
                 <span>{item.company}</span>
               </button>

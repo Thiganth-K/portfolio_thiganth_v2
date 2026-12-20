@@ -12,7 +12,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
       id="contact"
       className="relative z-[70] min-h-[100svh] bg-[var(--bg-primary)] text-[var(--text-primary)] border-t border-[var(--border-color)] transition-colors duration-500 overflow-x-clip"
     >
-      <div className="w-full px-6 md:px-10 pt-5 pb-4 md:pt-6 md:pb-5 flex flex-col justify-between min-h-[100svh]">
+      <div className="w-full px-6 md:px-10 pt-5 pb-2 md:pt-6 md:pb-3 flex flex-col justify-between min-h-[100svh]">
         <div>
           {/* Top 1px hairline rail */}
           <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-white/60 pb-3 border-b border-white/15">

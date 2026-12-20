@@ -204,7 +204,10 @@ function createRenderer(canvas, items, refresh) {
       ctx.letterSpacing = '0px';
       ctx.fillText('™', width / 2 + 4, -h / 2 + 32);
     }
-    entry.metrics = [fullWidth / 200, buffer.width / buffer.height, items[index].imageScale ?? 1];
+    const existingImgAspect =
+      entry.imageAspect ??
+      (entry.ready && entry.metrics?.[0] ? entry.metrics[0] : fullWidth / 200);
+    entry.metrics = [existingImgAspect, buffer.width / buffer.height, items[index].imageScale ?? 1];
     upload(entry.title);
   }
   function load(index) {
@@ -231,6 +234,7 @@ function createRenderer(canvas, items, refresh) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(image, 0, 0, buffer.width, buffer.height);
+      entry.imageAspect = imgAspect;
       entry.metrics[0] = imgAspect;
       upload(entry.product);
       entry.ready = true;

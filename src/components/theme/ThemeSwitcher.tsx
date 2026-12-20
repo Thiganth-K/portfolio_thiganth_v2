@@ -4,11 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-export type ThemeId =
-  | "obsidian"
-  | "emerald"
-  | "architectural-light"
-  | "sand-light";
+export type ThemeId = "obsidian" | "emerald";
 
 interface ThemeOption {
   id: ThemeId;
@@ -38,24 +34,6 @@ const THEMES: ThemeOption[] = [
     dot1: "#059669",
     dot2: "#10b981",
     accent: "#10b981",
-  },
-  {
-    id: "architectural-light",
-    label: "Architectural Light",
-    mode: "Light",
-    bg: "#fcfbfa",
-    dot1: "#0f1013",
-    dot2: "#d97706",
-    accent: "#2563eb",
-  },
-  {
-    id: "sand-light",
-    label: "Warm Sand",
-    mode: "Light",
-    bg: "#f4f1ea",
-    dot1: "#b45309",
-    dot2: "#1c1815",
-    accent: "#b45309",
   },
 ];
 

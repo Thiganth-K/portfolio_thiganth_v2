@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import type { FlagshipProject } from "@/data/portfolio";
+import type { ThemeId } from "@/components/theme/ThemeSwitcher";
 import {
   CutoutCard,
   CutoutCardAction,
@@ -35,6 +36,79 @@ const GAP_DEGREES = 14;
 const TICK_COUNT = 96;
 
 const REST_TILT = { rx: 12, ry: -8 };
+
+interface DialThemeConfig {
+  faceStops: [string, string, string];
+  bezelStops: [string, string, string];
+  ringInner: string;
+  ringFine: string;
+  tickCardinal: string;
+  tickMinor: string;
+  trackGroove: string;
+  trackRim: string;
+  arcStops: [string, string, string];
+  arcShadow: string;
+  sphereStops: [string, string, string, string];
+  sphereStroke: string;
+  labelActive: string;
+  labelInactive: string;
+  hubGradient: string;
+  hubBorder: string;
+  hubShadow: string;
+  accentText: string;
+  accentHex: string;
+  cardSurface: string;
+  hoverGlow: string;
+}
+
+const DIAL_THEMES: Record<ThemeId, DialThemeConfig> = {
+  obsidian: {
+    faceStops: ["#09090c", "#050507", "#020203"],
+    bezelStops: ["rgba(255,255,255,0.2)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0.01)"],
+    ringInner: "rgba(255,255,255,0.1)",
+    ringFine: "rgba(255,255,255,0.07)",
+    tickCardinal: "rgba(255,255,255,0.34)",
+    tickMinor: "rgba(255,255,255,0.16)",
+    trackGroove: "rgba(0,0,0,0.85)",
+    trackRim: "rgba(255,255,255,0.16)",
+    arcStops: ["#4c1d95", "#7c3aed", "#c4b5fd"],
+    arcShadow: "#7c3aed",
+    sphereStops: ["#ffffff", "#c4b5fd", "#7c3aed", "#3b0764"],
+    sphereStroke: "rgba(255,255,255,0.35)",
+    labelActive: "#f2f5ff",
+    labelInactive: "rgba(255,255,255,0.45)",
+    hubGradient: "linear-gradient(180deg, #111116 0%, #050507 100%)",
+    hubBorder: "rgba(255,255,255,0.15)",
+    hubShadow: "0 14px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+    accentText: "#a78bfa",
+    accentHex: "#7c3aed",
+    cardSurface: "#09090b",
+    hoverGlow: "rgba(124, 58, 237, 0.12)",
+  },
+  emerald: {
+    faceStops: ["#07160f", "#040d09", "#020604"],
+    bezelStops: ["rgba(16,185,129,0.28)", "rgba(16,185,129,0.08)", "rgba(16,185,129,0.02)"],
+    ringInner: "rgba(16,185,129,0.16)",
+    ringFine: "rgba(16,185,129,0.1)",
+    tickCardinal: "rgba(167,243,208,0.42)",
+    tickMinor: "rgba(167,243,208,0.18)",
+    trackGroove: "rgba(0,0,0,0.85)",
+    trackRim: "rgba(16,185,129,0.22)",
+    arcStops: ["#064e3b", "#10b981", "#a7f3d0"],
+    arcShadow: "#10b981",
+    sphereStops: ["#ffffff", "#a7f3d0", "#10b981", "#022c22"],
+    sphereStroke: "rgba(209,250,229,0.4)",
+    labelActive: "#ecfdf5",
+    labelInactive: "rgba(209,250,229,0.45)",
+    hubGradient: "linear-gradient(180deg, #0a1f15 0%, #030a07 100%)",
+    hubBorder: "rgba(16,185,129,0.25)",
+    hubShadow: "0 14px 28px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(167, 243, 208, 0.16)",
+    accentText: "#34d399",
+    accentHex: "#10b981",
+    cardSurface: "#06130d",
+    hoverGlow: "rgba(16, 185, 129, 0.14)",
+  },
+};
 
 const SHORT_TAGS: Record<string, string> = {
   sentra: "SENTRA",
@@ -118,6 +192,25 @@ export function RadialFlagshipSelector({
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [arcProgress, setArcProgress] = useState(0);
   const progressRef = useRef(0);
+  const [theme, setTheme] = useState<ThemeId>("obsidian");
+
+  useEffect(() => {
+    const readTheme = () => {
+      const attr = document.documentElement.getAttribute("data-theme") as ThemeId | null;
+      if (attr && attr in DIAL_THEMES) {
+        setTheme(attr);
+      }
+    };
+    readTheme();
+    const observer = new MutationObserver(readTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const dt = DIAL_THEMES[theme];
   const [tilt, setTilt] = useState(REST_TILT);
 
   const count = projects.length;
@@ -261,9 +354,9 @@ export function RadialFlagshipSelector({
           >
             <defs>
               <radialGradient id={dialFaceId} cx="46%" cy="42%" r="58%">
-                <stop offset="0%" stopColor="#09090c" />
-                <stop offset="72%" stopColor="#050507" />
-                <stop offset="100%" stopColor="#020203" />
+                <stop offset="0%" stopColor={dt.faceStops[0]} />
+                <stop offset="72%" stopColor={dt.faceStops[1]} />
+                <stop offset="100%" stopColor={dt.faceStops[2]} />
               </radialGradient>
               <linearGradient
                 id={bezelSpecId}
@@ -272,13 +365,13 @@ export function RadialFlagshipSelector({
                 x2="85%"
                 y2="90%"
               >
-                <stop offset="0%" stopColor="rgba(255,255,255,0.2)" />
-                <stop offset="45%" stopColor="rgba(255,255,255,0.06)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0.01)" />
+                <stop offset="0%" stopColor={dt.bezelStops[0]} />
+                <stop offset="45%" stopColor={dt.bezelStops[1]} />
+                <stop offset="100%" stopColor={dt.bezelStops[2]} />
               </linearGradient>
             </defs>
 
-            {/* Recessed dark metal dial face */}
+            {/* Recessed dial face */}
             <circle
               cx={CENTER}
               cy={CENTER}
@@ -300,7 +393,7 @@ export function RadialFlagshipSelector({
               cy={CENTER}
               r={INNER_RING_RADIUS}
               fill="none"
-              stroke="rgba(255,255,255,0.1)"
+              stroke={dt.ringInner}
               strokeWidth={1}
             />
             <circle
@@ -308,7 +401,7 @@ export function RadialFlagshipSelector({
               cy={CENTER}
               r={FINE_INNER_RADIUS}
               fill="none"
-              stroke="rgba(255,255,255,0.07)"
+              stroke={dt.ringFine}
               strokeWidth={1}
             />
           </svg>
@@ -327,11 +420,7 @@ export function RadialFlagshipSelector({
                 y1={tick.y1}
                 x2={tick.x2}
                 y2={tick.y2}
-                stroke={
-                  tick.isCardinal
-                    ? "rgba(255,255,255,0.34)"
-                    : "rgba(255,255,255,0.16)"
-                }
+                stroke={tick.isCardinal ? dt.tickCardinal : dt.tickMinor}
                 strokeWidth={1}
               />
             ))}
@@ -353,9 +442,9 @@ export function RadialFlagshipSelector({
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#4c1d95" />
-                <stop offset="55%" stopColor="#7c3aed" />
-                <stop offset="100%" stopColor="#c4b5fd" />
+                <stop offset="0%" stopColor={dt.arcStops[0]} />
+                <stop offset="55%" stopColor={dt.arcStops[1]} />
+                <stop offset="100%" stopColor={dt.arcStops[2]} />
               </linearGradient>
 
               <filter
@@ -370,22 +459,22 @@ export function RadialFlagshipSelector({
                   dy="2"
                   stdDeviation="1.8"
                   floodColor="#000000"
-                  floodOpacity="0.85"
+                  floodOpacity={0.85}
                 />
                 <feDropShadow
                   dx="0"
                   dy="0"
                   stdDeviation="1.2"
-                  floodColor="#7c3aed"
+                  floodColor={dt.arcShadow}
                   floodOpacity="0.45"
                 />
               </filter>
 
               <radialGradient id={sphereGradId} cx="50%" cy="50%" fx="32%" fy="30%" r="55%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="32%" stopColor="#c4b5fd" />
-                <stop offset="72%" stopColor="#7c3aed" />
-                <stop offset="100%" stopColor="#3b0764" />
+                <stop offset="0%" stopColor={dt.sphereStops[0]} />
+                <stop offset="32%" stopColor={dt.sphereStops[1]} />
+                <stop offset="72%" stopColor={dt.sphereStops[2]} />
+                <stop offset="100%" stopColor={dt.sphereStops[3]} />
               </radialGradient>
             </defs>
 
@@ -435,7 +524,7 @@ export function RadialFlagshipSelector({
                     strokeWidth={26}
                   />
 
-                  {/* Recessed track groove (dark inner shadow) */}
+                  {/* Recessed track groove */}
                   <path
                     d={describeArc(
                       CENTER,
@@ -445,7 +534,7 @@ export function RadialFlagshipSelector({
                       endAngle
                     )}
                     fill="none"
-                    stroke="rgba(0,0,0,0.85)"
+                    stroke={dt.trackGroove}
                     strokeWidth={4.5}
                     strokeLinecap="round"
                   />
@@ -460,14 +549,11 @@ export function RadialFlagshipSelector({
                       endAngle
                     )}
                     fill="none"
-                    stroke="rgba(255,255,255,0.16)"
+                    stroke={dt.trackRim}
                     strokeWidth={1.75}
                     strokeLinecap="round"
-                    className={`transition-colors duration-200 motion-reduce:transition-none ${
-                      isActive
-                        ? "stroke-white/25"
-                        : "group-hover:stroke-white/45"
-                    }`}
+                    className="transition-opacity duration-200 motion-reduce:transition-none"
+                    style={{ opacity: isActive ? 1 : 0.75 }}
                   />
 
                   {/* Active segment with studio specular gradient + tight shadow */}
@@ -503,7 +589,7 @@ export function RadialFlagshipSelector({
                         cy={nodePos.y}
                         r={5}
                         fill={`url(#${sphereGradId})`}
-                        stroke="rgba(255,255,255,0.35)"
+                        stroke={dt.sphereStroke}
                         strokeWidth={0.75}
                       />
                     </g>
@@ -515,11 +601,8 @@ export function RadialFlagshipSelector({
                     textAnchor="middle"
                     dominantBaseline="central"
                     pointerEvents="none"
-                    className={`font-mono text-[11px] tracking-[0.18em] transition-colors duration-200 ${
-                      isActive
-                        ? "fill-[#f2f5ff]"
-                        : "fill-white/45 group-hover:fill-white/80"
-                    }`}
+                    className="font-mono text-[11px] font-medium tracking-[0.18em] transition-colors duration-200"
+                    fill={isActive ? dt.labelActive : dt.labelInactive}
                   >
                     {project.index}
                   </text>
@@ -530,17 +613,24 @@ export function RadialFlagshipSelector({
 
           {/* Layer 4 (Raised Center Hub Cap): Machined cap with ambient shadow */}
           <div
-            className="pointer-events-none absolute flex flex-col items-center justify-center text-center rounded-full border border-white/15 bg-gradient-to-b from-[#111116] to-[#050507] w-[142px] h-[142px] sm:w-[162px] sm:h-[162px] lg:w-[180px] lg:h-[180px]"
+            className="pointer-events-none absolute flex flex-col items-center justify-center text-center rounded-full border w-[142px] h-[142px] sm:w-[162px] sm:h-[162px] lg:w-[180px] lg:h-[180px] transition-colors duration-500"
             style={{
               transform: "translateZ(24px)",
-              boxShadow:
-                "0 14px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+              background: dt.hubGradient,
+              borderColor: dt.hubBorder,
+              boxShadow: dt.hubShadow,
             }}
           >
-            <span className="text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight text-[#f2f5ff]">
+            <span
+              className="text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight"
+              style={{ color: dt.labelActive }}
+            >
               {activeProject.index}
             </span>
-            <span className="mt-1.5 text-[11px] font-mono uppercase tracking-[0.22em] text-[#a78bfa]">
+            <span
+              className="mt-1.5 text-[11px] font-mono uppercase tracking-[0.22em]"
+              style={{ color: dt.accentText }}
+            >
               {shortTag}
             </span>
           </div>
@@ -584,15 +674,15 @@ export function RadialFlagshipSelector({
                   `${e.clientY - rect.top}px`
                 );
               }}
-              className="group/cutout relative flex flex-col min-h-[400px] lg:min-h-[460px] overflow-hidden rounded-[24px] border border-white/15 bg-[#09090b] text-[#f2f5ff] transition-colors duration-300 hover:border-white/25"
+              style={{ backgroundColor: dt.cardSurface }}
+              className="group/cutout relative flex flex-col min-h-[400px] lg:min-h-[460px] overflow-hidden rounded-[24px] border border-white/15 text-[#f2f5ff] transition-colors duration-300 hover:border-white/25"
             >
-              {/* Cursor-tracking shine glare */}
+              {/* Theme-based cursor-tracking hover glow */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-[5] opacity-0 transition-opacity duration-300 group-hover/cutout:opacity-100 motion-reduce:hidden"
                 style={{
-                  background:
-                    "radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), rgba(124, 58, 237, 0.06) 35%, transparent 65%)",
+                  background: `radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${dt.hoverGlow}, transparent 65%)`,
                 }}
               />
 
@@ -608,33 +698,44 @@ export function RadialFlagshipSelector({
                 <CutoutCardOverlay className="from-[#09090b]/85 via-[#09090b]/20 to-transparent" />
 
                 {/* Top-right CutoutCardPin for status */}
-                <CutoutCardPin className="top-0 right-0 flex items-center gap-2 rounded-bl-[18px] bg-[#09090b] px-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#f2f5ff]">
+                <CutoutCardPin
+                  style={{ backgroundColor: dt.cardSurface }}
+                  className="top-0 right-0 flex items-center gap-2 rounded-bl-[18px] px-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#f2f5ff]"
+                >
                   <CutoutCorner
                     size={18}
-                    className="absolute top-0 -left-[18px] rotate-90 text-[#09090b]"
+                    style={{ color: dt.cardSurface }}
+                    className="absolute top-0 -left-[18px] rotate-90"
                   />
                   <CutoutCorner
                     size={18}
-                    className="absolute -bottom-[18px] right-0 rotate-90 text-[#09090b]"
+                    style={{ color: dt.cardSurface }}
+                    className="absolute -bottom-[18px] right-0 rotate-90"
                   />
                   <span
                     aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      isLiveCampus ? "bg-[#10b981]" : "bg-[#7c3aed]"
-                    }`}
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{
+                      backgroundColor: isLiveCampus ? "#10b981" : dt.accentHex,
+                    }}
                   />
                   <span>{isLiveCampus ? "LIVE · CAMPUS" : "NDA · SUMMARY"}</span>
                 </CutoutCardPin>
 
                 {/* Bottom-left CutoutCardInsetLabel for index + org */}
-                <CutoutCardInsetLabel className="bottom-0 left-0 rounded-tr-[18px] bg-[#09090b] px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-white/75">
+                <CutoutCardInsetLabel
+                  style={{ backgroundColor: dt.cardSurface }}
+                  className="bottom-0 left-0 rounded-tr-[18px] px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-white/75"
+                >
                   <CutoutCorner
                     size={18}
-                    className="absolute -top-[18px] left-0 -rotate-90 text-[#09090b]"
+                    style={{ color: dt.cardSurface }}
+                    className="absolute -top-[18px] left-0 -rotate-90"
                   />
                   <CutoutCorner
                     size={18}
-                    className="absolute bottom-0 -right-[18px] -rotate-90 text-[#09090b]"
+                    style={{ color: dt.cardSurface }}
+                    className="absolute bottom-0 -right-[18px] -rotate-90"
                   />
                   <span>
                     {activeProject.index} · {activeProject.org}
@@ -687,7 +788,11 @@ export function RadialFlagshipSelector({
                   <CutoutCardAction revealOnHover={false} className="static">
                     <Link
                       href={`/work/${activeProject.slug}`}
-                      className="group inline-flex items-center gap-2 border border-[#7c3aed] bg-[#7c3aed]/15 px-4 py-2 text-xs font-mono uppercase tracking-[0.16em] text-[#f2f5ff] transition-colors hover:bg-[#7c3aed]/25"
+                      style={{
+                        borderColor: dt.accentHex,
+                        backgroundColor: `${dt.accentHex}22`,
+                      }}
+                      className="group inline-flex items-center gap-2 border px-4 py-2 text-xs font-mono uppercase tracking-[0.16em] text-[#f2f5ff] transition-opacity hover:opacity-90"
                     >
                       <span>Read Case Study</span>
                       <span

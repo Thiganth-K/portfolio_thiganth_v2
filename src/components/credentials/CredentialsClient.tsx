@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { siMongodb } from "simple-icons";
 import type { CertificationItem, EducationItem } from "@/data/portfolio";
+import { useActiveTheme } from "@/components/theme/useActiveTheme";
 import {
   CutoutCard,
   CutoutCardContent,
@@ -99,9 +100,11 @@ const CERT_ACCENTS: Record<string, { color: string; bgTint: string }> = {
 function GlareWrapper({
   children,
   className,
+  hoverGlow,
 }: {
   children: React.ReactNode;
   className?: string;
+  hoverGlow: string;
 }) {
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -125,8 +128,7 @@ function GlareWrapper({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/cutout:opacity-100"
           style={{
-            background:
-              "radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.07), rgba(124, 58, 237, 0.05) 35%, transparent 65%)",
+            background: `radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${hoverGlow}, transparent 65%)`,
           }}
         />
       )}
@@ -139,6 +141,7 @@ export function CredentialsClient({
   certifications,
 }: CredentialsClientProps) {
   const prefersReducedMotion = useReducedMotion();
+  const theme = useActiveTheme();
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mt-6">
@@ -172,11 +175,12 @@ export function CredentialsClient({
                 }}
                 className="flex-1"
               >
-                <GlareWrapper className="h-full">
+                <GlareWrapper className="h-full" hoverGlow={theme.hoverGlow}>
                   <CutoutCard
+                    style={{ backgroundColor: theme.cardSurface }}
                     className={cn(
                       cutoutCardSurfaceClassName,
-                      "relative h-full overflow-hidden bg-[#09090b] border border-white/15 rounded-2xl flex flex-col justify-between"
+                      "relative h-full overflow-hidden border border-white/15 rounded-2xl flex flex-col justify-between"
                     )}
                   >
                     <div
@@ -239,19 +243,19 @@ export function CredentialsClient({
           <span>04 VERIFIED</span>
         </div>
 
-        <GlareWrapper className="flex-1">
+        <GlareWrapper className="flex-1" hoverGlow={theme.hoverGlow}>
           <CutoutCard
+            style={{ backgroundColor: theme.cardSurface }}
             className={cn(
               cutoutCardSurfaceClassName,
-              "relative h-full overflow-hidden bg-[#09090b] border border-white/15 rounded-2xl flex flex-col justify-between"
+              "relative h-full overflow-hidden border border-white/15 rounded-2xl flex flex-col justify-between"
             )}
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-65"
               style={{
-                background:
-                  "linear-gradient(90deg, transparent, #7c3aed, transparent)",
+                background: `linear-gradient(90deg, transparent, ${theme.accentHex}, transparent)`,
               }}
             />
 

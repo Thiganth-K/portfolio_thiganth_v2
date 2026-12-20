@@ -9,6 +9,7 @@ import {
   cutoutCardSurfaceClassName,
 } from "@/components/ui/cutout-card";
 import { TechIcon } from "@/components/ui/TechIcon";
+import { useActiveTheme } from "@/components/theme/useActiveTheme";
 import { cn } from "@/lib/utils";
 
 interface ExtrudedTechTitleProps {
@@ -30,6 +31,7 @@ export function ExtrudedTechTitle({
 }: ExtrudedTechTitleProps) {
   const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
+  const theme = useActiveTheme();
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || !cardRef.current) return;
@@ -45,19 +47,19 @@ export function ExtrudedTechTitle({
       className="group/cutout relative w-full"
     >
       <CutoutCard
+        style={{ backgroundColor: theme.cardSurface }}
         className={cn(
           cutoutCardSurfaceClassName,
-          "relative overflow-hidden bg-[#09090b] border border-white/15 rounded-2xl transition-colors duration-300"
+          "relative overflow-hidden border border-white/15 rounded-2xl transition-colors duration-300"
         )}
       >
-        {/* Cursor-tracking shine glare */}
+        {/* Theme-based cursor-tracking hover glow */}
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover/cutout:opacity-100"
             style={{
-              background:
-                "radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), rgba(124, 58, 237, 0.06) 35%, transparent 65%)",
+              background: `radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${theme.hoverGlow}, transparent 65%)`,
             }}
           />
         )}

@@ -33,38 +33,6 @@
   --accent-violet: var(--accent-color);
 }
 
-[data-theme="architectural-light"] {
-  --bg-primary: #fcfbfa;
-  --bg-surface: #f3f2ef;
-  --text-primary: #0f1013;
-  --text-secondary: #475569;
-  --accent-color: #2563eb;
-  --accent-glow: rgba(37, 99, 235, 0.18);
-  --border-color: #e2e8f0;
-
-  --bg-ground: var(--bg-primary);
-  --fg-primary: var(--text-primary);
-  --fg-muted: var(--text-secondary);
-  --border-subtle: var(--border-color);
-  --accent-violet: var(--accent-color);
-}
-
-[data-theme="sand-light"] {
-  --bg-primary: #f4f1ea;
-  --bg-surface: #ebe5d9;
-  --text-primary: #1c1815;
-  --text-secondary: #5c5147;
-  --accent-color: #b45309;
-  --accent-glow: rgba(180, 83, 9, 0.2);
-  --border-color: #e2d9c8;
-
-  --bg-ground: var(--bg-primary);
-  --fg-primary: var(--text-primary);
-  --fg-muted: var(--text-secondary);
-  --border-subtle: var(--border-color);
-  --accent-violet: var(--accent-color);
-}
-
 html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -80,7 +48,6 @@ body {
   transition: background-color 500ms ease, color 500ms ease;
 }
 
-/* Theme-aware overrides for existing surface, text & hairline classes across sections */
 [data-theme="emerald"] .bg-\[\#000000\] {
   background-color: var(--bg-primary);
 }
@@ -91,81 +58,4 @@ body {
 }
 [data-theme="emerald"] .border-white\/15 {
   border-color: var(--border-color);
-}
-
-[data-theme="architectural-light"] .bg-\[\#000000\],
-[data-theme="sand-light"] .bg-\[\#000000\] {
-  background-color: var(--bg-primary);
-}
-
-[data-theme="architectural-light"] .bg-\[\#09090b\],
-[data-theme="architectural-light"] .bg-\[\#070709\],
-[data-theme="architectural-light"] .bg-\[\#050507\],
-[data-theme="architectural-light"] .bg-\[\#111115\],
-[data-theme="architectural-light"] .bg-\[\#09090d\],
-[data-theme="sand-light"] .bg-\[\#09090b\],
-[data-theme="sand-light"] .bg-\[\#070709\],
-[data-theme="sand-light"] .bg-\[\#050507\],
-[data-theme="sand-light"] .bg-\[\#111115\],
-[data-theme="sand-light"] .bg-\[\#09090d\] {
-  background-color: var(--bg-surface);
-}
-
-[data-theme="architectural-light"] .text-\[\#f2f5ff\],
-[data-theme="architectural-light"] .text-white,
-[data-theme="sand-light"] .text-\[\#f2f5ff\],
-[data-theme="sand-light"] .text-white {
-  color: var(--text-primary);
-}
-
-[data-theme="architectural-light"] .text-white\/85,
-[data-theme="architectural-light"] .text-white\/80,
-[data-theme="architectural-light"] .text-white\/75,
-[data-theme="architectural-light"] .text-white\/70,
-[data-theme="architectural-light"] .text-white\/65,
-[data-theme="architectural-light"] .text-white\/60,
-[data-theme="architectural-light"] .text-white\/55,
-[data-theme="architectural-light"] .text-white\/50,
-[data-theme="architectural-light"] .text-white\/45,
-[data-theme="architectural-light"] .text-white\/40,
-[data-theme="sand-light"] .text-white\/85,
-[data-theme="sand-light"] .text-white\/80,
-[data-theme="sand-light"] .text-white\/75,
-[data-theme="sand-light"] .text-white\/70,
-[data-theme="sand-light"] .text-white\/65,
-[data-theme="sand-light"] .text-white\/60,
-[data-theme="sand-light"] .text-white\/55,
-[data-theme="sand-light"] .text-white\/50,
-[data-theme="sand-light"] .text-white\/45,
-[data-theme="sand-light"] .text-white\/40 {
-  color: var(--text-secondary);
-}
-
-[data-theme="architectural-light"] .border-white\/15,
-[data-theme="architectural-light"] .border-white\/10,
-[data-theme="architectural-light"] .border-white\/20,
-[data-theme="architectural-light"] .border-white\/25,
-[data-theme="architectural-light"] .border-white\/30,
-[data-theme="architectural-light"] .border-white\/40,
-[data-theme="sand-light"] .border-white\/15,
-[data-theme="sand-light"] .border-white\/10,
-[data-theme="sand-light"] .border-white\/20,
-[data-theme="sand-light"] .border-white\/25,
-[data-theme="sand-light"] .border-white\/30,
-[data-theme="sand-light"] .border-white\/40 {
-  border-color: var(--border-color);
-}
-
-[data-theme="architectural-light"] .divide-white\/10 > :not(:last-child),
-[data-theme="sand-light"] .divide-white\/10 > :not(:last-child) {
-  border-color: var(--border-color);
-}
-
-[data-theme="architectural-light"] .bg-white\/\[0\.015\],
-[data-theme="architectural-light"] .bg-white\/\[0\.03\],
-[data-theme="architectural-light"] .bg-white\/\[0\.04\],
-[data-theme="sand-light"] .bg-white\/\[0\.015\],
-[data-theme="sand-light"] .bg-white\/\[0\.03\],
-[data-theme="sand-light"] .bg-white\/\[0\.04\] {
-  background-color: rgba(15, 16, 19, 0.04);
 }

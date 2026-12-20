@@ -9,9 +9,16 @@ import BubbleMenu, { type BubbleMenuItem } from "@/components/hero/BubbleMenu";
 import TechText from "@/components/hero/TechText";
 import SpecularButton from "@/components/ui/SpecularButton";
 
+import type { ThemeId } from "@/components/theme/ThemeSwitcher";
+
 interface HeroSectionProps {
   data: HeroData;
 }
+
+const SPIRAL_PALETTES: Record<ThemeId, string[]> = {
+  obsidian: ["#f2f5ff", "#3135c7", "#1800ff"],
+  emerald: ["#d1fae5", "#10b981", "#047857"],
+};
 
 const BUBBLE_MENU_ITEMS: BubbleMenuItem[] = [
   {
@@ -60,6 +67,23 @@ const BUBBLE_MENU_ITEMS: BubbleMenuItem[] = [
 
 export function HeroSection({ data }: HeroSectionProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeId>("obsidian");
+
+  useEffect(() => {
+    const readTheme = () => {
+      const attr = document.documentElement.getAttribute("data-theme") as ThemeId | null;
+      if (attr && attr in SPIRAL_PALETTES) {
+        setTheme(attr);
+      }
+    };
+    readTheme();
+    const observer = new MutationObserver(readTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -85,7 +109,7 @@ export function HeroSection({ data }: HeroSectionProps) {
         className={`absolute inset-0 z-0 transition-all duration-300 ${blurClass}`}
       >
         <LineSpiral
-          colors={["#f2f5ff", "#3135c7", "#1800ff"]}
+          colors={SPIRAL_PALETTES[theme]}
           lines={5}
           layers={3}
           twist={1}
@@ -101,7 +125,7 @@ export function HeroSection({ data }: HeroSectionProps) {
       {/* Contrast scrim between spiral and foreground typography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-black/35"
+        className="pointer-events-none absolute inset-0 z-[1] bg-black/35 transition-colors duration-500"
       />
 
       {/* Backdrop blur/dim overlay when BubbleMenu is open */}

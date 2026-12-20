@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { siGithub, siLeetcode } from "simple-icons";
 import type { ContactData } from "@/data/portfolio";
+import { useActiveTheme } from "@/components/theme/useActiveTheme";
 import DitherVeil from "@/components/contact/DitherVeil";
 import TearTicket from "@/components/contact/TearTicket";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,7 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
   const [torn, setTorn] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const theme = useActiveTheme();
 
   const zoomStageRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -143,8 +145,8 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
             src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
             pattern="floyd"
             pixelSize={2}
-            inkColor="#000000"
-            paperColor="#f2f5ff"
+            inkColor={theme.bgPrimary}
+            paperColor={theme.textPrimary}
             revealRadius={200}
             softness={0.6}
             linger={1}
@@ -162,7 +164,8 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
               {/* Single-loop curly line pointing from text toward the ticket card */}
               <svg
                 viewBox="0 0 130 78"
-                className="w-24 sm:w-28 h-auto shrink-0 mt-1 text-[#a78bfa]/80"
+                className="w-24 sm:w-28 h-auto shrink-0 mt-1 opacity-80"
+                style={{ color: theme.accentHex }}
                 fill="none"
                 aria-hidden="true"
               >
@@ -208,7 +211,8 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
               parallax={6}
               perspective={1000}
               background="#1c1c1e"
-              color="#f5f5f5"
+              stubBackground="#242429"
+              color={theme.textPrimary}
               border
               borderWidth={1}
               recenter
@@ -282,7 +286,11 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="rounded-full border border-[#7c3aed]/70 bg-[#7c3aed]/15 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f2f5ff] transition-colors hover:bg-[#7c3aed]/30 cursor-pointer"
+                  style={{
+                    borderColor: theme.accentHex,
+                    backgroundColor: `${theme.accentHex}22`,
+                  }}
+                  className="rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#f2f5ff] transition-opacity hover:opacity-90 cursor-pointer"
                 >
                   VIEW CONTACT DETAILS
                 </button>
@@ -310,9 +318,9 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
       {/* Footer: Separator + Friendly Quote + Scroll-to-Reveal Zoom-Out to Zoom-In THIGANTH */}
       <footer
         ref={zoomStageRef}
-        className="mt-6 border-t border-white/15 pt-12 pb-12 sm:pt-16 sm:pb-16 flex flex-col items-center justify-center overflow-hidden"
+        className="mt-4 border-t border-white/15 pt-8 pb-5 sm:pt-10 sm:pb-6 flex flex-col items-center justify-center overflow-hidden"
       >
-        <p className="mb-6 max-w-xl text-center font-mono text-xs sm:text-sm leading-relaxed text-white/55 px-4">
+        <p className="mb-4 max-w-xl text-center font-mono text-xs sm:text-sm leading-relaxed text-white/55 px-4">
           &ldquo;Just your friendly neighborhood full-stack engineer — building
           useful things, squashing bugs, and always down for a good chat.&rdquo;
         </p>
@@ -365,14 +373,14 @@ export function ContactSectionClient({ contact }: ContactSectionClientProps) {
               }
               transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/20 bg-[#09090b] shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+              style={{ backgroundColor: theme.cardSurface }}
+              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/20 shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[1px]"
                 style={{
-                  background:
-                    "linear-gradient(90deg, transparent, #7c3aed, transparent)",
+                  background: `linear-gradient(90deg, transparent, ${theme.accentHex}, transparent)`,
                 }}
               />
 

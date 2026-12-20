@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import LiquidDrag, {
   type LiquidDragItem,
 } from "@/components/recognition/LiquidDrag";
+import { useActiveTheme } from "@/components/theme/useActiveTheme";
 
 export interface RecognitionEntry extends LiquidDragItem {
   index: string;
@@ -28,6 +29,7 @@ export function RecognitionSplitClient({
   const [isFocused, setIsFocused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const theme = useActiveTheme();
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -119,7 +121,8 @@ export function RecognitionSplitClient({
               </span>
               <span
                 aria-hidden="true"
-                className="w-8 h-[1px] bg-[#7c3aed]/70 mx-auto mt-3"
+                className="w-8 h-[1px] mx-auto mt-3"
+                style={{ backgroundColor: theme.accentHex, opacity: 0.7 }}
               />
               <h3 className="text-xl sm:text-2xl font-medium text-[#f2f5ff] mt-4">
                 {activeEntry.title}
@@ -145,7 +148,7 @@ export function RecognitionSplitClient({
               )
             }
             aria-label="Previous recognition"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/70 text-white/80 transition-colors hover:border-[#7c3aed] hover:text-white cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/70 text-white/80 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
           >
             <svg
               width="14"
@@ -172,9 +175,10 @@ export function RecognitionSplitClient({
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Show ${entry.index} ${entry.title}`}
                   aria-pressed={isActive}
+                  style={isActive ? { backgroundColor: theme.accentHex } : undefined}
                   className={`h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none cursor-pointer ${
                     isActive
-                      ? "w-6 bg-[#7c3aed]"
+                      ? "w-6"
                       : "w-2 bg-white/25 hover:bg-white/50"
                   }`}
                 />
@@ -186,7 +190,7 @@ export function RecognitionSplitClient({
             type="button"
             onClick={() => setActiveIndex((prev) => (prev + 1) % entries.length)}
             aria-label="Next recognition"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/70 text-white/80 transition-colors hover:border-[#7c3aed] hover:text-white cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/70 text-white/80 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
           >
             <svg
               width="14"
@@ -207,7 +211,10 @@ export function RecognitionSplitClient({
 
       {/* Right Column: Machined LiquidDrag Editorial Showcase */}
       <div className="lg:col-span-7">
-        <div className="relative h-[clamp(360px,58svh,500px)] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#050507]">
+        <div
+          style={{ backgroundColor: theme.cardSurface }}
+          className="relative h-[clamp(360px,58svh,500px)] w-full rounded-2xl overflow-hidden border border-white/15"
+        >
           <LiquidDrag
             items={entries}
             activeIndex={activeIndex}
